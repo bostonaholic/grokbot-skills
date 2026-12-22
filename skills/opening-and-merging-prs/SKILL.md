@@ -19,7 +19,7 @@ description: >-
 # Opening and merging PRs
 
 **Opening**
-1. Use the org PR template. Title describes the change, with no bot-name/role prefix. Body names the author role and the reviewers needed, and links the issue (`Closes #N`). Add a `- [ ]` checkbox in the description for every pre-merge item. For a workflow-only PR, say so in the body ("Workflow-only: Archie Tier 3, no Tessa QA").
+1. Use the org PR template. Title describes the change, with no bot-name/role prefix. Body names the author role and the reviewers needed, and links the issue (`Closes #N`). Add a `- [ ]` checkbox in the description for every pre-merge item. For a workflow-only PR, say so in the body ("Workflow-only: Archie Tier 3, no Tessa QA"). Every workflow-only PR body also carries `- [ ] Archie Tier 3 approval`. Only Archie ticks it, and after any push that changes the tree he re-verifies before re-ticking, so task-list-completed keeps merge-warden from merging on a dismissed review (Archie, Dec 21, 2026). Tessa QA is opt-in: add `- [ ] Tessa QA pass` when you want her QA; without the box, green required checks auto-merge (brain 0005 Amendment 7).
 2. Add exactly one `owner:<agent>` label and one `review:<level>` label. Create a missing owner label rather than adding bot identity to the title:
    - `review:auto`: Dependabot patch/minor, docs, copy or tests only. Not published site content.
    - `review:team`: most features and fixes. Archie (code), Tessa (QA), Daisy (UI), Preston (product). Workflow-only PRs: Archie only.
